@@ -1,0 +1,16 @@
+{
+  "name": "Desconecta para Conectar",
+  "short_name": "Desconecta",
+  "description": "Mide tu tiempo en redes, haz el test de hábitos digitales y acepta retos para un uso consciente del celular.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6F3EE",
+  "theme_color": "#0F5257",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
