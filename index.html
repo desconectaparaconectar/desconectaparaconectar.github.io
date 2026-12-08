@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desconecta para Conectar</title>
+<meta name="description" content="Plataforma para que los jóvenes midan su tiempo en redes sociales y adopten hábitos digitales saludables.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233FB8A9'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%230F5257'%3EDC%3C/text%3E%3C/svg%3E">
+<style>
+:root{--teal:#0F5257;--mint:#3FB8A9;--coral:#F2795B;--cream:#F6F3EE;--soft:#E3EFEC;--ink:#24302F;--line:#e2ddd4}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5}
+header{background:var(--teal);color:#fff;position:sticky;top:0;z-index:5}
+.hw{max-width:980px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:12px 18px}
+.logo{width:38px;height:38px;border-radius:11px;background:var(--mint);color:var(--teal);font-weight:700;display:flex;align-items:center;justify-content:center}
+.brand{font-weight:700;line-height:1.1}.brand small{display:block;font-weight:400;font-size:12px;opacity:.85}
+.user{margin-left:auto;font-size:13px;display:flex;gap:10px;align-items:center}
+header{position:sticky}
+.user button{background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:999px;padding:5px 12px;cursor:pointer;font:inherit;font-size:12px}
+nav.top{display:none}
+main{max-width:980px;margin:0 auto;padding:20px 18px 110px}
+h1{font-size:26px;color:var(--teal);margin:4px 0 6px}
+h2{font-size:19px;color:var(--teal);margin:0 0 8px}
+h3{font-size:16px;margin:0 0 6px}
+p{margin:0 0 10px}
+.grid{display:grid;gap:14px}
+@media(min-width:760px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}}
+.card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+.k{font-size:11px;font-weight:700;letter-spacing:.08em;color:#C4583F;text-transform:uppercase;margin-bottom:4px;display:block}
+.big{font-size:34px;font-weight:700;color:var(--teal)}
+.bar{height:10px;border-radius:5px;background:var(--soft);overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--mint);transition:width .4s}
+.bar.over i{background:var(--coral)}
+.btn{display:inline-block;background:var(--teal);color:#fff;border:0;border-radius:999px;padding:11px 20px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn2{display:inline-block;background:#fff;color:var(--teal);border:2px solid var(--teal);border-radius:999px;padding:9px 18px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn:disabled{opacity:.4;cursor:default}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--soft);color:var(--teal)}
+.tag.c{background:#FCE6DF;color:#B4462F}
+.note{font-size:13px;background:#FFF7E6;border-radius:12px;padding:10px 12px}
+.opt{display:block;width:100%;text-align:left;border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;background:#fff;font:inherit;cursor:pointer}
+.opt.sel{border-color:var(--teal);background:var(--soft);font-weight:700}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0}
+input,select{font:inherit;border:1.5px solid #cfc8bc;border-radius:10px;padding:8px 10px;background:#fff}
+input[type=number]{width:72px;text-align:right}
+label.chk{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:8px 0}
+.chart{display:flex;align-items:flex-end;gap:10px;height:160px;position:relative;margin-top:10px;border-bottom:1px solid var(--line)}
+.chart .b{flex:1;background:var(--mint);border-radius:6px 6px 0 0;position:relative;min-height:2px}
+.chart .b.over{background:var(--coral)}
+.chart .b span{position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:11px;color:#555}
+.meta{position:absolute;left:0;right:0;border-top:2px dashed var(--teal);z-index:2}
+.meta em{position:absolute;left:0;top:-18px;background:#fff;padding:0 4px;font-size:11px;font-style:normal;color:var(--teal);font-weight:700}
+.days{display:flex;gap:10px;font-size:12px;color:#666}.days span{flex:1;text-align:center}
+.dots{display:flex;gap:6px;margin:8px 0}.dots button{width:34px;height:34px;border-radius:50%;border:2px solid var(--mint);background:#fff;cursor:pointer;font:inherit;font-size:12px}
+.dots button.on{background:var(--mint);color:#fff}
+article.card h3{color:var(--teal)}
+details{background:#fff;border-radius:16px;padding:14px 18px;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+summary{cursor:pointer;font-weight:700;color:var(--teal)}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5}
+.bottom a{flex:1;max-width:130px;text-align:center;padding:9px 2px 12px;font-size:12px;color:#666;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bottom a svg{width:22px;height:22px}
+.bottom a.on{color:var(--teal);font-weight:700}
+.hide{display:none}
+footer{text-align:center;font-size:12px;color:#666;padding:10px 18px 90px}
+.menu-btn{background:transparent;border:0;color:#fff;font-size:24px;cursor:pointer;padding:2px 6px;line-height:1}
+.dd{position:absolute;right:18px;top:60px;background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.18);min-width:230px;overflow:hidden;z-index:8}
+.dd a,.dd button{display:block;width:100%;text-align:left;padding:12px 16px;border:0;background:#fff;font:inherit;font-size:14px;color:var(--ink);text-decoration:none;cursor:pointer;border-bottom:1px solid #f0ece5}
+.dd a:hover,.dd button:hover{background:var(--soft)}
+.dd .hd{padding:12px 16px;font-size:12px;color:#666;background:var(--cream)}
+.modal{position:fixed;inset:0;background:rgba(15,82,87,.55);display:flex;align-items:center;justify-content:center;padding:18px;z-index:9}
+.modal .card{max-width:440px;width:100%}
+.toast{position:fixed;bottom:86px;left:50%;transform:translateX(-50%);background:var(--teal);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;z-index:10}
+</style>
+</head>
+<body>
+<header><div class="hw"><div class="logo">DC</div><div class="brand">Desconecta<small>para Conectar</small></div>
+<div class="user" id="userbox"></div></div></header>
+
+<main>
+<!-- INICIO -->
+<section id="inicio">
+  <h1 id="saludo">Hola</h1>
+  <p>Mide tu tiempo en redes, conoce tus hábitos y prueba retos para usar el celular de forma más consciente. No se trata de dejar las redes, sino de que tú decidas cuánto las usas.</p>
+  <div class="grid g2">
+    <div class="card"><span class="k">Tu tiempo en redes hoy</span><div class="big" id="hoyTxt">0 min</div>
+      <div class="bar" id="hoyBar"><i style="width:0"></i></div><p id="hoyMeta"></p>
+      <a class="btn" href="#registro">Registrar mis horas</a></div>
+    <div class="card"><span class="k">Reto activo</span><div id="retoActivo"></div></div>
+  </div>
+  <div class="grid g3" style="margin-top:14px">
+    <a class="card" href="#test" style="text-decoration:none;color:inherit"><span class="k">Test</span><h3>¿Cómo están tus hábitos digitales?</h3><p id="testRes">10 preguntas · 3 minutos</p></a>
+    <a class="card" href="#aprende" style="text-decoration:none;color:inherit"><span class="k">Aprende</span><h3>Descanso, concentración y ánimo</h3><p>Lo que pasa cuando las redes ocupan demasiado tiempo.</p></a>
+    <a class="card" href="#ayuda" style="text-decoration:none;color:inherit"><span class="k">Ayuda</span><h3>¿Necesitas hablar con alguien?</h3><p>Servicios de orientación psicológica.</p></a>
+  </div>
+  <div class="card" style="margin-top:14px"><span class="k">Encuestas del proyecto</span>
+    <p>Ayúdanos a mejorar la plataforma respondiendo nuestras encuestas.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn2" id="fDiag" target="_blank" rel="noopener" href="#">Encuesta de diagnóstico</a><a class="btn2" id="fTest" target="_blank" rel="noopener" href="#">Test en Google Forms</a><a class="btn2" id="fSat" target="_blank" rel="noopener" href="#">Encuesta de satisfacción</a></div></div>
+</section>
+
+<!-- APRENDE -->
+<section id="aprende" class="hide">
+  <h1>Aprende</h1><p>Tres temas para entender cómo el uso excesivo de redes afecta tu día a día.</p>
+  <div class="grid">
+    <article class="card"><span class="tag">Descanso</span><h3 style="margin-top:8px">¿Cómo afectan las redes a tu sueño?</h3>
+      <p>Revisar el celular en la cama retrasa la hora de dormir: el contenido infinito hace que «un video más» se convierta en una hora. Además, las notificaciones y la luz de la pantalla mantienen al cerebro activo cuando debería prepararse para descansar.</p>
+      <p><b>Prueba esto:</b> deja el celular fuera del cuarto o en modo «No molestar» una hora antes de dormir, y usa una alarma que no sea el teléfono.</p></article>
+    <article class="card"><span class="tag">Concentración</span><h3 style="margin-top:8px">Estudiar sin notificaciones</h3>
+      <p>Cada vez que miras una notificación, tu atención tarda en volver a la tarea. Si revisas el celular cada pocos minutos, estudias más tiempo pero aprendes menos.</p>
+      <p><b>Prueba esto:</b> estudia en bloques de 45 minutos con el celular en modo avión y lejos de la vista; luego tómate 10 minutos de descanso.</p></article>
+    <article class="card"><span class="tag">Ánimo</span><h3 style="margin-top:8px">Compararte en redes y tu estado de ánimo</h3>
+      <p>En redes se muestra lo mejor de la vida de los demás. Compararte con esas publicaciones puede hacerte sentir que tu vida es peor, aunque no sea así.</p>
+      <p><b>Prueba esto:</b> deja de seguir cuentas que te hacen sentir mal y nota cómo te sientes después de usar cada red. Si el malestar continúa, busca a alguien de confianza o revisa la sección <a href="#ayuda">Ayuda</a>.</p></article>
+  </div>
+</section>
+
+<!-- TEST -->
+<section id="test" class="hide">
+  <h1>Test de hábitos digitales</h1>
+  <div class="card" id="testBox"></div>
+  <p class="note" style="margin-top:14px">Este test es orientativo y no reemplaza la evaluación de un psicólogo.</p>
+</section>
+
+<!-- REGISTRO -->
+<section id="registro" class="hide">
+  <h1>Mi registro de horas</h1>
+  <div class="grid g2">
+    <div class="card"><span class="k">Registrar un día</span>
+      <div class="row"><span>Fecha</span><input type="date" id="rFecha"></div>
+      <div id="rRedes"></div>
+      <div class="row"><span><b>Total</b></span><b id="rTotal">0 min</b></div>
+      <button class="btn" id="rGuardar">Guardar</button>
+      <p class="note" style="margin-top:12px">Copia el dato del reporte «Tiempo de uso» (iPhone) o «Bienestar digital» (Android) de tu celular: es más exacto que calcularlo de memoria.</p></div>
+    <div class="card"><span class="k">Últimos 7 días</span>
+      <div class="row"><span>Mi meta diaria</span><span><input type="number" id="meta" min="0.5" max="12" step="0.5"> h</span></div>
+      <div class="chart" id="chart"></div><div class="days" id="days"></div>
+      <p id="resumen" style="margin-top:12px"></p></div>
+  </div>
+</section>
+
+<!-- RETOS -->
+<section id="retos" class="hide">
+  <h1>Retos</h1><p>Acepta un reto y marca cada día que lo cumplas. Siete días seguidos ayudan a formar un hábito.</p>
+  <div class="grid g2" id="retosBox"></div>
+</section>
+
+<!-- AYUDA -->
+<section id="ayuda" class="hide">
+  <h1>¿Necesitas orientación?</h1>
+  <p>Si sientes que el uso de redes afecta tu ánimo, tu sueño o tus estudios, hablar con un profesional puede ayudarte. Pedir ayuda es una decisión valiente.</p>
+  <div class="card" style="border-left:5px solid var(--coral)"><h3>Línea 113, opción 5 (Ministerio de Salud)</h3><p>Orientación en salud mental por teléfono. Gratuita.</p><a class="btn" href="tel:113">Llamar al 113</a></div>
+  <div class="grid g2" style="margin-top:14px" id="dirBox"></div>
+  <p class="note" style="margin-top:14px">Directorio en construcción: el equipo publicará cada servicio solo después de verificar sus datos de contacto. Ante una emergencia, llama al 106 (SAMU) o acude al establecimiento de salud más cercano.</p>
+</section>
+</main>
+
+<footer>«Desconecta para Conectar» · Proyecto del Grupo N.° 7 · EFSRT I – Instituto Cibertec · En alianza con la organización juvenil Conecta Consciente.<br>Prototipo académico: tus datos se guardan solo en este navegador.</footer>
+
+<nav class="bottom" id="nav"></nav>
+<div id="modal"></div>
+
+<script>
+(function(){
+try{ history.scrollRestoration='manual'; }catch(e){}
+// ---------- links a Google Forms (se completan al crear las encuestas)
+const FORMS = { diag: 'https://docs.google.com/forms/d/e/1FAIpQLSe2k5kFRS3A07e3tse42Tx4nYpL5hJWYxK7irEzdBBOHM_WhQ/viewform', sat: 'https://docs.google.com/forms/d/e/1FAIpQLSd6s9jcP01a8A9lyeIM-MhIJ7XXFT7hnXy99qybTfQOO7-wTA/viewform', test: 'https://docs.google.com/forms/d/e/1FAIpQLSdMo9dEs-bftWB9IG0QvB5CV4jP9GvGzum7u5Ld00ZrYizyNQ/viewform' };
+document.getElementById('fDiag').href = FORMS.diag;
+document.getElementById('fSat').href = FORMS.sat;
+document.getElementById('fTest').href = FORMS.test;
+
+// ---------- storage seguro
+const mem = {};
+function get(k, d){ try{ const v = localStorage.getItem('dc_'+k); return v===null? d : JSON.parse(v);}catch(e){ return k in mem? mem[k] : d; } }
+function set(k, v){ mem[k]=v; try{ localStorage.setItem('dc_'+k, JSON.stringify(v)); }catch(e){} }
+function toast(t){ const d=document.createElement('div'); d.className='toast'; d.textContent=t; document.body.appendChild(d); setTimeout(()=>d.remove(),2200); }
+const esc = s => String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = m => { m=Math.round(m); const h=Math.floor(m/60), r=m%60; return h? `${h} h ${r} min` : `${r} min`; };
+const iso = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const hoy = () => iso(new Date());
+
+// ---------- navegación
+const ICON = {
+ inicio:'<path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
+ test:'<path d="M9 3h6v3H9zM6 5h3M15 5h3v16H6V5"/><path d="M9 12l2 2 4-4"/>',
+ registro:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+ retos:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>',
+ ayuda:'<path d="M12 21s-8-5-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 6-8 11-8 11z"/>'};
+const TABS=[['inicio','Inicio'],['test','Test'],['registro','Registro'],['retos','Retos'],['ayuda','Ayuda']];
+document.getElementById('nav').innerHTML = TABS.map(([id,t])=>`<a href="#${id}" data-t="${id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[id]}</svg>${t}</a>`).join('');
+function route(){
+  let id = (location.hash||'#inicio').slice(1); if(!document.getElementById(id)) id='inicio';
+  document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('hide', s.id!==id));
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on', a.dataset.t===id || (id==='aprende'&&a.dataset.t==='inicio')));
+  if(id==='inicio') renderInicio(); if(id==='registro') renderRegistro(); if(id==='retos') renderRetos(); if(id==='test') renderTest();
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange', route);
+
+// ---------- perfil (alias + edad + autorización para menores)
+function renderUser(){
+  const u=get('user',null), box=document.getElementById('userbox');
+  box.innerHTML = (u? `<span>👤 ${esc(u.alias)}</span>` : `<button id="entrar">Crear perfil</button>`) + `<button class="menu-btn" id="mbtn" aria-label="Menú de la cuenta">&#9776;</button>`;
+  if(!u) document.getElementById('entrar').onclick=()=>perfil();
+  document.getElementById('mbtn').onclick=e=>{ e.stopPropagation(); menu(); };
+  document.getElementById('saludo').textContent = u? `Hola, ${u.alias}` : 'Hola';
+}
+function menu(){
+  let d=document.getElementById('dd'); if(d){ d.remove(); return; }
+  const u=get('user',null);
+  d=document.createElement('div'); d.id='dd'; d.className='dd';
+  d.innerHTML = `<div class="hd">${u? 'Sesión: '+esc(u.alias)+' · '+u.edad+' años' : 'Aún no tienes perfil'}</div>
+   <button data-m="perfil">👤 ${u?'Editar mi perfil':'Crear perfil'}</button>
+   <a href="#registro" data-m="x">🎯 Meta diaria: ${meta()} h</a>
+   <a href="#aprende" data-m="x">📚 Aprende</a>
+   <a href="${FORMS.diag}" target="_blank" rel="noopener" data-m="x">📝 Encuesta de diagnóstico</a>
+   <a href="${FORMS.sat}" target="_blank" rel="noopener" data-m="x">⭐ Encuesta de satisfacción</a>
+   <button data-m="borrar">🗑 Borrar mis datos</button>
+   ${u? '<button data-m="salir">↩ Cerrar sesión</button>':''}`;
+  document.body.appendChild(d);
+  d.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{ const m=b.dataset.m; d.remove();
+    if(m==='perfil') perfil(u);
+    if(m==='salir' && confirm('¿Cerrar sesión? Tus registros se mantienen en este navegador.')){ set('user',null); renderUser(); route(); }
+    if(m==='borrar' && confirm('¿Borrar todos tus registros, retos y resultados de este navegador? No se puede deshacer.')){ ['user','reg','retos','test','meta'].forEach(k=>{ delete mem[k]; try{localStorage.removeItem('dc_'+k);}catch(e){} }); renderUser(); route(); toast('Datos borrados'); }
+  }));
+}
+document.addEventListener('click',e=>{ const d=document.getElementById('dd'); if(d && !d.contains(e.target)) d.remove(); });
+function perfil(prev){
+  const m=document.getElementById('modal');
+  m.innerHTML=`<div class="modal"><div class="card"><h2>${prev?'Editar mi perfil':'Crea tu perfil'}</h2>
+   <p style="font-size:14px">Solo pedimos un alias y tu edad. No uses tu nombre completo.</p>
+   <div class="row"><span>Alias</span><input id="pA" maxlength="20" placeholder="Ej.: Cami" value="${prev?esc(prev.alias):''}"></div>
+   <div class="row"><span>Edad</span><input id="pE" type="number" min="15" max="24" style="width:90px" value="${prev?prev.edad:''}"></div>
+   <label class="chk hide" id="pM"><input type="checkbox" id="pMc"> Mi padre, madre o apoderado autorizó que use esta plataforma (obligatorio para menores de 18 años).</label>
+   <label class="chk"><input type="checkbox" id="pD"> Acepto que mis datos se usen solo para fines del proyecto, según la Ley N.° 29733.</label>
+   <div style="display:flex;gap:10px;margin-top:10px"><button class="btn" id="pOk">Guardar</button><button class="btn2" id="pNo">Cancelar</button></div></div></div>`;
+  const e=document.getElementById('pE'); e.oninput=()=>document.getElementById('pM').classList.toggle('hide', !(+e.value && +e.value<18));
+  e.oninput(); document.getElementById('pNo').onclick=()=>m.innerHTML='';
+  document.getElementById('pOk').onclick=()=>{
+    const a=document.getElementById('pA').value.trim(), ed=+e.value;
+    if(!a) return toast('Escribe un alias');
+    if(!(ed>=15&&ed<=24)) return toast('La plataforma es para jóvenes de 15 a 24 años');
+    if(ed<18 && !document.getElementById('pMc').checked) return toast('Falta la autorización de tu apoderado');
+    if(!document.getElementById('pD').checked) return toast('Debes aceptar el uso de datos');
+    set('user',{alias:a,edad:ed}); m.innerHTML=''; renderUser(); toast('Perfil creado'); route();
+  };
+}
+
+// ---------- registro
+const REDES=['TikTok','Instagram','Facebook','WhatsApp','YouTube','Otras'];
+function reg(){ return get('reg',{}); }
+function meta(){ return get('meta',3); }
+function totalDia(d){ const r=reg()[d]; return r? Object.values(r).reduce((a,b)=>a+b,0) : 0; }
+function renderRegistro(){
+  const f=document.getElementById('rFecha'); if(!f.value) f.value=hoy(); f.max=hoy();
+  const cargar=()=>{ const r=reg()[f.value]||{};
+    document.getElementById('rRedes').innerHTML = REDES.map(n=>`<div class="row"><span>${n}</span><span><input type="number" min="0" max="24" data-r="${n}" data-u="h" value="${Math.floor((r[n]||0)/60)||''}" placeholder="0"> h <input type="number" min="0" max="59" data-r="${n}" data-u="m" value="${(r[n]||0)%60||''}" placeholder="0"> min</span></div>`).join('');
+    document.querySelectorAll('#rRedes input').forEach(i=>i.oninput=tot); tot(); };
+  const leer=()=>{ const o={}; REDES.forEach(n=>{ const h=+document.querySelector(`[data-r="${n}"][data-u="h"]`).value||0, m=+document.querySelector(`[data-r="${n}"][data-u="m"]`).value||0; if(h||m) o[n]=Math.max(0,h*60+m); }); return o; };
+  const tot=()=>{ document.getElementById('rTotal').textContent=fmt(Object.values(leer()).reduce((a,b)=>a+b,0)); };
+  f.onchange=cargar; cargar();
+  document.getElementById('rGuardar').onclick=()=>{ const o=leer(), t=Object.values(o).reduce((a,b)=>a+b,0); if(t>24*60) return toast('El total no puede superar 24 horas'); const all=reg(); all[f.value]=o; set('reg',all); toast('Registro guardado'); chart(); };
+  const mi=document.getElementById('meta'); mi.value=meta(); mi.onchange=()=>{ const v=+mi.value; if(v>0){ set('meta',v); chart(); } };
+  chart();
+}
+function chart(){
+  const ds=[]; for(let i=6;i>=0;i--){ const d=new Date(); d.setDate(d.getDate()-i); ds.push(d); }
+  const vals=ds.map(d=>totalDia(iso(d))), mt=meta()*60, mx=Math.max(mt*1.3, ...vals, 60);
+  const L='DLMMJVS';
+  document.getElementById('chart').innerHTML = `<div class="meta" style="bottom:${mt/mx*100}%"><em>meta ${meta()} h</em></div>` + vals.map(v=>`<div class="b ${v>mt?'over':''}" style="height:${v/mx*100}%"><span>${v?(v/60).toFixed(1):''}</span></div>`).join('');
+  document.getElementById('days').innerHTML = ds.map(d=>`<span>${L[d.getDay()]}<br>${d.getDate()}</span>`).join('');
+  const con=vals.filter(v=>v>0), prom=con.length? con.reduce((a,b)=>a+b,0)/con.length : 0;
+  const prev=[]; for(let i=13;i>=7;i--){ const d=new Date(); d.setDate(d.getDate()-i); const v=totalDia(iso(d)); if(v) prev.push(v); }
+  let txt = con.length? `Promedio: <b>${fmt(prom)}</b> por día (${con.length} día${con.length>1?'s':''} registrado${con.length>1?'s':''}).` : 'Aún no tienes registros esta semana.';
+  if(con.length && prev.length){ const pp=prev.reduce((a,b)=>a+b,0)/prev.length, df=prom-pp; txt += ` <b style="color:${df<=0?'#0F5257':'#B4462F'}">${df<=0?'−':'+'}${fmt(Math.abs(df))}</b> respecto a la semana anterior.`; }
+  document.getElementById('resumen').innerHTML=txt;
+}
+
+// ---------- test
+const PREG=['¿Revisas tus redes sociales apenas te despiertas?','¿Usas el celular en la cama antes de dormir?','¿Pasas en redes más tiempo del que habías planeado?','¿Revisas tus redes mientras estudias o haces tareas?','¿Te sientes inquieto si no puedes revisar tus redes?','¿Has dormido menos de lo necesario por estar conectado?','¿Te comparas con lo que publican otras personas?','¿Has intentado reducir tu tiempo en redes sin lograrlo?','¿Dejas de compartir con tu familia o amigos por estar en el celular?','¿Abres tus redes cuando te aburres, sin un motivo concreto?'];
+const OPC=['Nunca','Casi nunca','A veces','Casi siempre','Siempre'];
+let tq=0, tr=[];
+function nivel(p){ return p<=20? ['Uso equilibrado','Tus hábitos digitales están en equilibrio. Sigue registrando tu tiempo para mantenerlo.','tag'] : p<=35? ['Uso que conviene vigilar','Hay hábitos que podrían afectar tu descanso o tus estudios. Te recomendamos empezar un reto.','tag c'] : ['Uso excesivo','Las redes ocupan mucho de tu tiempo y podrían estar afectando tu bienestar. Prueba los retos y, si te sientes mal, revisa la sección Ayuda.','tag c']; }
+function renderTest(){
+  const b=document.getElementById('testBox');
+  if(tq>=PREG.length){
+    const p=tr.reduce((a,c)=>a+c+1,0), [n,t,cl]=nivel(p);
+    set('test',{p,fecha:hoy()});
+    b.innerHTML=`<span class="k">Tu resultado</span><div class="big">${p} / 50</div><p><span class="${cl}">${n}</span></p><p>${t}</p>
+     <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#retos">Ver retos</a>${p>35?'<a class="btn2" href="#ayuda">Ir a Ayuda</a>':''}<button class="btn2" id="tAg">Repetir test</button></div>`;
+    document.getElementById('tAg').onclick=()=>{ tq=0; tr=[]; renderTest(); }; return;
+  }
+  b.innerHTML=`<p>Pregunta ${tq+1} de ${PREG.length}</p><div class="bar"><i style="width:${tq/PREG.length*100}%"></i></div>
+   <h2 style="color:var(--ink);margin-top:12px">${PREG[tq]}</h2>${OPC.map((o,i)=>`<button class="opt ${tr[tq]===i?'sel':''}" data-i="${i}">${o}</button>`).join('')}
+   <div style="display:flex;gap:10px;margin-top:10px"><button class="btn2" id="tAnt" ${tq?'':'disabled'}>Anterior</button><button class="btn" id="tSig" ${tr[tq]===undefined?'disabled':''}>${tq===PREG.length-1?'Ver resultado':'Siguiente'}</button></div>`;
+  b.querySelectorAll('.opt').forEach(x=>x.onclick=()=>{ tr[tq]=+x.dataset.i; renderTest(); });
+  document.getElementById('tAnt').onclick=()=>{ tq--; renderTest(); };
+  document.getElementById('tSig').onclick=()=>{ tq++; renderTest(); };
+}
+
+// ---------- retos
+const RETOS=[
+ ['sueno','Sin pantallas antes de dormir','Deja el celular fuera del cuarto una hora antes de dormir.'],
+ ['estudio','Estudio enfocado','Estudia en bloques de 45 minutos con el celular en modo avión.'],
+ ['hora','Una hora fuera de la pantalla','Dedica una hora al día a una actividad sin celular: deporte, música, lectura o salir con alguien.'],
+ ['notif','Notificaciones bajo control','Desactiva las notificaciones de dos redes que uses mucho y revísalas solo dos veces al día.']];
+function renderRetos(){
+  const st=get('retos',{});
+  document.getElementById('retosBox').innerHTML=RETOS.map(([id,t,d])=>{ const r=st[id];
+    const done=r? r.dias.filter(Boolean).length:0;
+    return `<div class="card"><div class="row" style="margin-top:0"><h3>${t}</h3><span class="${r?(done===7?'tag':'tag'):'tag c'}">${r?(done===7?'¡Completado!':'En curso'):'Nuevo'}</span></div><p>${d}</p>
+     ${r? `<div class="dots">${r.dias.map((v,i)=>`<button class="${v?'on':''}" data-r="${id}" data-d="${i}">${i+1}</button>`).join('')}</div><div class="bar"><i style="width:${done/7*100}%"></i></div><p style="font-size:13px">${done} de 7 días · <a href="#" data-x="${id}">dejar reto</a></p>`
+        : `<button class="btn2" data-a="${id}">Aceptar reto</button>`}</div>`; }).join('');
+  document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{ const s=get('retos',{}); s[b.dataset.a]={inicio:hoy(),dias:Array(7).fill(false)}; set('retos',s); toast('¡Reto aceptado!'); renderRetos(); });
+  document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{ const s=get('retos',{}); const r=s[b.dataset.r]; r.dias[+b.dataset.d]=!r.dias[+b.dataset.d]; set('retos',s); renderRetos(); });
+  document.querySelectorAll('[data-x]').forEach(b=>b.onclick=e=>{ e.preventDefault(); const s=get('retos',{}); delete s[b.dataset.x]; set('retos',s); renderRetos(); });
+}
+
+// ---------- inicio
+function renderInicio(){
+  const t=totalDia(hoy()), mt=meta()*60;
+  document.getElementById('hoyTxt').textContent=fmt(t);
+  const bar=document.getElementById('hoyBar'); bar.classList.toggle('over', t>mt); bar.querySelector('i').style.width=Math.min(100,t/mt*100)+'%';
+  document.getElementById('hoyMeta').textContent = `Meta diaria: ${meta()} h` + (t? (t>mt? ' · Hoy superaste tu meta.' : ' · Vas bien.') : ' · Aún no registras el día de hoy.');
+  const st=get('retos',{}), act=RETOS.find(r=>st[r[0]] && st[r[0]].dias.filter(Boolean).length<7);
+  document.getElementById('retoActivo').innerHTML = act? (()=>{ const dn=st[act[0]].dias.filter(Boolean).length; return `<h3>${act[1]}</h3><div class="bar"><i style="width:${dn/7*100}%"></i></div><p>${dn} de 7 días</p><a class="btn2" href="#retos">Marcar el día</a>`; })()
+     : `<p>No tienes un reto activo.</p><a class="btn2" href="#retos">Elegir un reto</a>`;
+  const tt=get('test',null); document.getElementById('testRes').textContent = tt? `Tu último resultado: ${tt.p}/50 · ${nivel(tt.p)[0]}` : '10 preguntas · 3 minutos';
+}
+
+// ---------- directorio (datos por verificar)
+document.getElementById('dirBox').innerHTML=[1,2,3,4].map(i=>`<div class="card"><h3>[Servicio de orientación ${i}]</h3><p style="font-size:14px">Teléfono o WhatsApp: [por verificar]<br>Horario: [por verificar]<br>Modalidad: presencial o virtual · Costo: [por verificar]</p></div>`).join('');
+
+renderUser(); route();
+})();
+</script>
+</body>
+</html>
